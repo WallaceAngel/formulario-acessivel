@@ -1,0 +1,50 @@
+# Formulário Acessível
+
+Biblioteca JavaScript sem dependências para mostrar erros de formulários HTML em português. Feita para formulários de contato de sites e pequenos projetos.
+
+Quando a pessoa tenta enviar um formulário inválido, ela recebe um resumo com links para os campos que precisam de correção. Cada mensagem também aparece junto ao campo e é associada a ele com `aria-describedby`, preservando as dicas existentes. O resumo recebe o foco e os erros são atualizados enquanto a pessoa corrige os campos.
+
+## Experimente
+
+Na raiz do repositório, com Node.js instalado:
+
+```sh
+node servidor-demo.mjs
+```
+
+Abra [a demonstração local](http://127.0.0.1:4173), tente enviar o formulário vazio e use Tab e Enter para percorrer o resumo. A demonstração faz toda a validação no navegador e não envia os dados digitados.
+
+## Integre ao seu site
+
+Copie [`formulario-acessivel.js`](formulario-acessivel.js) para o projeto. Use rótulos visíveis e declare as regras no HTML, como `required`, `type="email"` e `minlength`. O módulo aproveita a validação do navegador e, se o JavaScript estiver desativado, o comportamento nativo continua disponível.
+
+```html
+<form id="contato" action="/contato" method="post">
+  <label for="email">E-mail</label>
+  <input id="email" name="email" type="email" autocomplete="email" required
+         data-erro-obrigatorio="Informe seu e-mail.">
+
+  <label for="mensagem">Mensagem</label>
+  <textarea id="mensagem" name="mensagem" required minlength="10"
+            data-erro-formato="Escreva pelo menos 10 caracteres."></textarea>
+
+  <button type="submit">Enviar</button>
+</form>
+
+<script type="module">
+  import { aprimorarFormulario } from './formulario-acessivel.js';
+  aprimorarFormulario(document.querySelector('#contato'));
+</script>
+```
+
+- `data-erro-obrigatorio` altera a mensagem de campo vazio. `data-erro-formato` altera a mensagem das outras restrições. Mensagens definidas com `setCustomValidity()` têm prioridade.
+- Estilize `[data-resumo-erros]`, `[data-erro-campo]` e `[aria-invalid="true"]` no CSS do site. Preserve um indicador de foco visível e use texto para identificar os erros.
+- `aprimorarFormulario(formulario)` devolve uma função que desativa a integração. Se o site já tem um listener de envio, consulte `evento.defaultPrevented` antes de mandar os dados. Prefira `requestSubmit()` para disparar o fluxo por código.
+
+O módulo cuida da validação no navegador. Implemente o endpoint de recebimento e valide os dados no servidor. Teste o formulário completo com teclado e leitores de tela no projeto em que ele será usado.
+
+## Contribuições
+
+Abra uma issue com um exemplo mínimo e informe o navegador e, se aplicável, o leitor de tela usado.
+
+[Guia de notificações em formulários do W3C WAI](https://www.w3.org/WAI/tutorials/forms/notifications/) · [Validação de formulários no MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) · [Licença MIT](LICENSE)

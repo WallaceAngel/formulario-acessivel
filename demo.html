@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário Acessível — demonstração</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #112921;
+      background: #eef3eb;
+      accent-color: #165947;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #125a44; text-underline-offset: .22em; }
+    :focus-visible, [data-resumo-erros]:focus { outline: 3px solid #165947; outline-offset: 4px; }
+    .topo { background: #102a22; color: #f4f9f0; }
+    .topo div, main { width: min(74rem, 100% - 3rem); margin-inline: auto; }
+    .topo div { display: flex; gap: 1rem; justify-content: space-between; align-items: center; min-height: 4.5rem; }
+    .topo strong { letter-spacing: -.02em; }
+    .topo a { color: #d6efdc; }
+    .topo a:focus-visible { outline-color: #d6efdc; }
+    main { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(2rem, 6vw, 6rem); }
+    h1 { font-family: Georgia, serif; font-size: clamp(3rem, 7vw, 6.2rem); font-weight: 400; letter-spacing: -.055em; line-height: .99; margin: 0 0 1.35rem; }
+    .introducao p { color: #344c41; font-size: 1.12rem; line-height: 1.65; max-width: 29ch; }
+    .painel { background: #ffffff; border-top: 4px solid #165947; padding: clamp(1.15rem, 3.6vw, 2.5rem); }
+    .painel h2 { margin: 0 0 1.5rem; font-size: 1.38rem; letter-spacing: -.025em; }
+    .campo { margin-block: 0 1.25rem; }
+    label { display: block; font-weight: 650; margin-block-end: .45rem; }
+    input, textarea { display: block; width: 100%; padding: .72rem .82rem; border: 1px solid #62776c; border-radius: .28rem; color: inherit; background: #fff; font: inherit; }
+    textarea { min-height: 6.5rem; resize: vertical; }
+    .dica { margin: .45rem 0 0; color: #435c50; font-size: .9rem; line-height: 1.45; }
+    [aria-invalid="true"] { border-color: #9a3025; }
+    [data-erro-campo] { margin: .45rem 0 0; color: #872921; font-size: .92rem; font-weight: 650; }
+    [data-resumo-erros] { padding: 1rem; margin-block-end: 1.5rem; border-inline-start: 4px solid #a54032; background: #fff1ed; }
+    [data-resumo-erros] h2 { font-size: 1.05rem; margin: 0; }
+    [data-resumo-erros] ul { padding-inline-start: 1.3rem; margin-block: .65rem 0; }
+    [data-resumo-erros] li + li { margin-block-start: .4rem; }
+    [data-resumo-erros] a { color: #872921; }
+    button { min-height: 2.9rem; padding: .7rem 1.15rem; border: 1px solid transparent; border-radius: .28rem; background: #165947; color: #fff; font: inherit; font-weight: 680; cursor: pointer; }
+    button:hover { background: #104332; }
+    #resultado:not(:empty) { margin-block: 1rem 0; color: #15533b; font-weight: 650; }
+    @media (max-width: 48rem) {
+      .topo div, main { width: calc(100% - 2rem); }
+      main { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: background-color 150ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <strong>Formulário Acessível</strong>
+      <a href="https://github.com/WallaceAngel/formulario-acessivel">Ver código no GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section class="introducao" aria-labelledby="titulo">
+      <h1 id="titulo">Teste o formulário</h1>
+      <p>Selecione <strong>Testar envio</strong> com os campos vazios. Use Tab e Enter para navegar pelos erros e voltar ao campo que precisa de correção.</p>
+    </section>
+    <section class="painel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Formulário de contato</h2>
+      <form id="contato" method="dialog">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" required data-erro-obrigatorio="Informe seu nome.">
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="dica-email" required data-erro-obrigatorio="Informe seu e-mail.">
+          <p class="dica" id="dica-email">Use um endereço fictício, como nome@exemplo.com.</p>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" minlength="10" aria-describedby="dica-mensagem" required data-erro-obrigatorio="Escreva uma mensagem." data-erro-formato="Escreva pelo menos 10 caracteres."></textarea>
+          <p class="dica" id="dica-mensagem">Todos os campos são obrigatórios. Escreva pelo menos 10 caracteres.</p>
+        </div>
+        <button type="submit">Testar envio</button>
+        <p id="resultado" role="status"></p>
+      </form>
+      <noscript><p>Ative o JavaScript para experimentar o resumo de erros da biblioteca.</p></noscript>
+    </section>
+  </main>
+  <script type="module">
+    import { aprimorarFormulario } from './formulario-acessivel.js';
+
+    const formulario = document.querySelector('#contato');
+    const resultado = document.querySelector('#resultado');
+    aprimorarFormulario(formulario);
+
+    formulario.addEventListener('submit', (evento) => {
+      if (evento.defaultPrevented) {
+        resultado.textContent = '';
+        return;
+      }
+      evento.preventDefault();
+      resultado.textContent = 'Os campos estão válidos. A demonstração não envia seus dados.';
+    });
+
+    formulario.addEventListener('input', () => { resultado.textContent = ''; });
+  </script>
+</body>
+</html>
