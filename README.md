@@ -6,6 +6,10 @@ Quando a pessoa tenta enviar um formulário inválido, ela recebe um resumo com 
 
 ## Experimente
 
+**[Abra a demonstração online](https://wallaceangel.github.io/formulario-acessivel/demo.html)** para testar no navegador, sem instalar nada.
+
+### Executar localmente
+
 Na raiz do repositório, com Node.js instalado:
 
 ```sh
