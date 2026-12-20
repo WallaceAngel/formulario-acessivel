@@ -29,7 +29,7 @@
     .painel h2 { margin: 0 0 1.5rem; font-size: 1.38rem; letter-spacing: -.025em; }
     .campo { margin-block: 0 1.25rem; }
     label { display: block; font-weight: 650; margin-block-end: .45rem; }
-    input, textarea { display: block; width: 100%; padding: .72rem .82rem; border: 1px solid #62776c; border-radius: .28rem; color: inherit; background: #fff; font: inherit; }
+    input, select, textarea { display: block; width: 100%; padding: .72rem .82rem; border: 1px solid #62776c; border-radius: .28rem; color: inherit; background: #fff; font: inherit; }
     textarea { min-height: 6.5rem; resize: vertical; }
     .dica { margin: .45rem 0 0; color: #435c50; font-size: .9rem; line-height: 1.45; }
     [aria-invalid="true"] { border-color: #9a3025; }
@@ -74,6 +74,15 @@
           <label for="email">E-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" aria-describedby="dica-email" required data-erro-obrigatorio="Informe seu e-mail.">
           <p class="dica" id="dica-email">Use um endereço fictício, como nome@exemplo.com.</p>
+        </div>
+        <div class="campo">
+          <label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto" required data-erro-obrigatorio="Selecione um assunto.">
+            <option value="">Escolha um assunto</option>
+            <option value="duvida">Dúvida</option>
+            <option value="sugestao">Sugestão</option>
+            <option value="outro">Outro</option>
+          </select>
         </div>
         <div class="campo">
           <label for="mensagem">Mensagem</label>
