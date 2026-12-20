@@ -49,6 +49,47 @@ Copie [`formulario-acessivel.js`](formulario-acessivel.js) para o projeto. Use r
 
 - `data-erro-obrigatorio` altera a mensagem de campo vazio. `data-erro-formato` altera a mensagem das outras restrições. Mensagens definidas com `setCustomValidity()` têm prioridade.
 - Estilize `[data-resumo-erros]`, `[data-erro-campo]` e `[aria-invalid="true"]` no CSS do site. Preserve um indicador de foco visível e use texto para identificar os erros.
+
+### Exemplo de CSS para os estados de erro
+
+Este ponto de partida combina bordas, espaçamento, contraste alto e foco visível sem depender do CSS da demonstração:
+
+```css
+[data-resumo-erros] {
+  margin-block-end: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #a54032;
+  border-inline-start: 4px solid #a54032;
+  background: #fff1ed;
+  color: #3a120d;
+}
+
+[data-resumo-erros]:focus,
+[data-resumo-erros] a:focus-visible,
+[aria-invalid="true"]:focus-visible {
+  outline: 3px solid #165947;
+  outline-offset: 3px;
+}
+
+[data-resumo-erros] a {
+  color: #872921;
+  text-decoration: underline;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid #9a3025;
+}
+
+[data-erro-campo] {
+  margin: 0.45rem 0 0;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 3px solid #9a3025;
+  color: #872921;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+```
+
 - `aprimorarFormulario(formulario)` devolve uma função que desativa a integração. Se o site já tem um listener de envio, consulte `evento.defaultPrevented` antes de mandar os dados. Prefira `requestSubmit()` para disparar o fluxo por código.
 
 O módulo cuida da validação no navegador. Implemente o endpoint de recebimento e valide os dados no servidor. Teste o formulário completo com teclado e leitores de tela no projeto em que ele será usado.
