@@ -49,6 +49,10 @@ O módulo cuida da validação no navegador. Implemente o endpoint de recebiment
 
 ## Contribuições
 
-Abra uma issue com um exemplo mínimo e informe o navegador e, se aplicável, o leitor de tela usado.
+- **Teste com teclado.** Na [demo online](https://wallaceangel.github.io/formulario-acessivel/demo.html), tente enviar o formulário vazio. Verifique se o foco vai para o resumo, se Tab e Enter levam ao campo certo e se o erro desaparece após a correção.
+- **Teste com leitor de tela.** Use NVDA com Firefox ou VoiceOver com Safari e relate como o resumo e a mensagem de cada campo foram anunciados.
+- **Experimente em um formulário seu.** Se integrar a biblioteca, conte quais campos e regras você usou e o que faltou para a integração funcionar bem.
+
+[Abra uma issue](https://github.com/WallaceAngel/formulario-acessivel/issues/new) com o navegador, a tecnologia assistiva (se usada) e o passo a passo. Para um bug, diga o que esperava e o que aconteceu. Use dados fictícios nos exemplos.
 
 [Guia de notificações em formulários do W3C WAI](https://www.w3.org/WAI/tutorials/forms/notifications/) · [Validação de formulários no MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) · [Licença MIT](LICENSE)
