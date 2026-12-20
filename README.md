@@ -18,6 +18,12 @@ node servidor-demo.mjs
 
 Abra [a demonstração local](http://127.0.0.1:4173), tente enviar o formulário vazio e use Tab e Enter para percorrer o resumo. A demonstração faz toda a validação no navegador e não envia os dados digitados.
 
+## Uso em produção
+
+**[Andréa Zacarias Advocacia — formulário de primeiro contato](https://andreazacariasadv.com.br/#contato)**. A biblioteca mostra os erros antes de preparar a mensagem para revisão no WhatsApp. A integração foi feita pelo mantenedor da biblioteca em um site de cliente.
+
+Verifiquei no site público, com teclado, que tentar continuar com o nome vazio ou contendo apenas espaços move o foco para o resumo de erros. Com Tab e Enter, o link do resumo volta ao campo **Seu nome**. Nenhuma mensagem foi enviada durante o teste.
+
 ## Integre ao seu site
 
 Copie [`formulario-acessivel.js`](formulario-acessivel.js) para o projeto. Use rótulos visíveis e declare as regras no HTML, como `required`, `type="email"` e `minlength`. O módulo aproveita a validação do navegador e, se o JavaScript estiver desativado, o comportamento nativo continua disponível.
